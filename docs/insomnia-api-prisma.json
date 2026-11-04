@@ -1,0 +1,506 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-10-25T20:34:51.201Z",
+  "__export_source": "insomnia.desktop.app:v8.6.1",
+  "resources": [
+    {
+      "_id": "wrk_apiprisma",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "API-PRISMA (Produtos e Clientes)",
+      "description": "Coleção de testes da atividade A2. Execute as requisições na ordem, com o banco vazio.",
+      "scope": "collection"
+    },
+    {
+      "_id": "fld_clientes",
+      "_type": "request_group",
+      "parentId": "wrk_apiprisma",
+      "name": "Clientes (nova tabela)",
+      "metaSortKey": -2000
+    },
+    {
+      "_id": "fld_produtos",
+      "_type": "request_group",
+      "parentId": "wrk_apiprisma",
+      "name": "Produtos (regressão)",
+      "metaSortKey": -1000
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "01 - Criar cliente válido (esperado 201)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@email.com\",\n  \"telefone\": \"(11) 91234-5678\"\n}"
+      }
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "02 - Criar cliente com nome vazio (esperado 400)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"email\": \"x@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "03 - Criar cliente com nome curto (esperado 400)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Jo\",\n  \"email\": \"jo@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "04 - Criar cliente com e-mail inválido (esperado 400)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1600,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Pereira\",\n  \"email\": \"joao.email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "05 - Criar cliente com telefone inválido (esperado 400)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Pereira\",\n  \"email\": \"joao@email.com\",\n  \"telefone\": \"123\"\n}"
+      }
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "06 - Criar cliente com e-mail duplicado (esperado 409)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1400,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Souza\",\n  \"email\": \"maria@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "07 - Criar segundo cliente (sem telefone) (esperado 201)",
+      "method": "POST",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1300,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Pereira\",\n  \"email\": \"joao@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "08 - Listar clientes (esperado 200)",
+      "method": "GET",
+      "url": "http://localhost:3000/clientes",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1200,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "09 - Buscar cliente por ID existente (esperado 200)",
+      "method": "GET",
+      "url": "http://localhost:3000/clientes/1",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1100,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "10 - Buscar cliente por ID inexistente (esperado 404)",
+      "method": "GET",
+      "url": "http://localhost:3000/clientes/999",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "11 - Buscar cliente com ID inválido (esperado 400)",
+      "method": "GET",
+      "url": "http://localhost:3000/clientes/abc",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "12 - Atualizar cliente válido (esperado 200)",
+      "method": "PUT",
+      "url": "http://localhost:3000/clientes/1",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"maria@email.com\",\n  \"telefone\": \"11912345678\"\n}"
+      }
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "13 - Atualizar cliente com e-mail inválido (esperado 400)",
+      "method": "PUT",
+      "url": "http://localhost:3000/clientes/1",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"maria-email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "14 - Atualizar com e-mail de outro cliente (esperado 409)",
+      "method": "PUT",
+      "url": "http://localhost:3000/clientes/1",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -600,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"joao@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "15 - Deletar cliente existente (esperado 200)",
+      "method": "DELETE",
+      "url": "http://localhost:3000/clientes/2",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "16 - Deletar cliente já removido (esperado 404)",
+      "method": "DELETE",
+      "url": "http://localhost:3000/clientes/2",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -400,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "17 - Criar produto válido (regressão) (esperado 201)",
+      "method": "POST",
+      "url": "http://localhost:3000/produtos",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -300,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mouse\",\n  \"descricao\": \"Mouse sem fio\",\n  \"preco\": 100,\n  \"quantidade\": 10\n}"
+      }
+    },
+    {
+      "_id": "req_18",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "18 - Criar produto com preço zero (regressão) (esperado 400)",
+      "method": "POST",
+      "url": "http://localhost:3000/produtos",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -200,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mouse\",\n  \"preco\": 0,\n  \"quantidade\": 10\n}"
+      }
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "19 - Listar produtos (regressão) (esperado 200)",
+      "method": "GET",
+      "url": "http://localhost:3000/produtos",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -100,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    }
+  ]
+}

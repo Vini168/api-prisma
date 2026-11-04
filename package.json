@@ -1,0 +1,27 @@
+{
+  "name": "api-prisma",
+  "version": "1.0.0",
+  "description": "API de produtos e clientes (Express + Prisma) com testes unitários em Jest",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "prisma": "^6.19.3"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
