@@ -24,7 +24,7 @@ src/config/prisma.js            instância do PrismaClient
 src/controllers/                produtoController.js, clienteController.js
 src/routes/                     rotas de /produtos e /clientes
 src/utils/                      validarProduto.js, validarCliente.js (regras isoladas)
-src/tests/                      testes Jest das validações
+src/tests/                      testes Jest das validações, controllers, rotas e config
 src/tests/integration/          testes de integração de Produto (supertest + banco de teste)
 src/tests/helpers/              rollback por transação, banco de teste e setup do Jest
 jest.integration.config.js      configuração separada dos testes de integração
@@ -35,6 +35,21 @@ docs/insomnia-api-prisma.json   coleção para importar no Insomnia
 
 Arquivos `*.demo.js` em `src/exemplos/` falham de propósito (mostram o erro no terminal) e por isso não rodam no `npm test`.
 Para executar um deles: `npx jest --testMatch "**/falha.demo.js"`.
+
+## Cobertura de testes
+
+`npm test -- --coverage` mede todos os arquivos de `src/` (opção `collectCoverageFrom` no `package.json`),
+inclusive os que nenhum teste carrega. A medição real começou em 21% de statements e hoje está em 98,52%
+(108 testes). O `coverageThreshold` faz o `npm test -- --coverage` falhar se a cobertura cair abaixo de
+95% (statements, branches e lines) ou 90% (functions).
+
+| Etapa | Stmts | Branch | Funcs | Lines |
+|---|---|---|---|---|
+| Medição real (início) | 21 | 38,14 | 42,85 | 20,6 |
+| Final | 98,52 | 97 | 95,23 | 98,51 |
+
+Os testes de controllers e rotas usam o Prisma simulado (`jest.mock`), então rodam sem banco. As linhas
+14-16 do `server.js` (o `app.listen`) só executam com `npm start` e ficam de fora de propósito.
 
 ## Testes de integração com rollback
 

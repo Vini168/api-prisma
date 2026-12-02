@@ -29,6 +29,20 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/integration/"
-    ]
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/tests/**",
+      "!src/**/*.test.js",
+      "!src/**/*.demo.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 95,
+        "branches": 95,
+        "functions": 90,
+        "lines": 95
+      }
+    }
   }
 }
